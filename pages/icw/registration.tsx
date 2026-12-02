@@ -160,6 +160,11 @@ export default function VbxRegistrationsPage() {
         Expectations: r.expectations || "",
         "Photo Consent": r.photoConsent,
         "Ticket Emailed": r.confirmationSentAt ? "Yes" : "No",
+        "Word for 2027": r.goalCard?.wordForYear || "",
+        "Goal 1": r.goalCard?.goals?.[0] || "",
+        "Goal 2": r.goalCard?.goals?.[1] || "",
+        "Goal 3": r.goalCard?.goals?.[2] || "",
+        "Goal Card Consent": r.goalCard ? (r.goalCard.consent ? "Yes" : "No") : "",
         "Checked In": r.checkedInAt ? formatDate(r.checkedInAt) : "",
         Registered: formatDate(r.createdAt),
       }))
@@ -382,6 +387,29 @@ export default function VbxRegistrationsPage() {
               <DetailRow label="Ticket emailed" value={formatDate(viewing.confirmationSentAt)} />
               <DetailRow label="Checked in" value={formatDate(viewing.checkedInAt)} />
               <DetailRow label="Registered" value={formatDate(viewing.createdAt)} />
+
+              <h4 className="mt-6 mb-1 text-xs font-black tracking-[0.2em] uppercase text-[#0A4DA2]">2027 Goal Card</h4>
+              {viewing.goalCard ? (
+                <>
+                  <DetailRow label="Word for 2027" value={viewing.goalCard.wordForYear} />
+                  {viewing.goalCard.goals.map((g, i) => (
+                    <DetailRow key={i} label={`Goal ${i + 1}`} value={g} />
+                  ))}
+                  <DetailRow
+                    label="Check-ins"
+                    value={Object.entries(viewing.goalCard.quarterlyCheckins)
+                      .filter(([, c]) => c.onTrack.length || c.note)
+                      .map(([q, c]) => `${q}: ${c.onTrack.length ? "goals " + c.onTrack.join(", ") : "none"} on track${c.note ? " — " + c.note : ""}`)
+                      .join(" · ") || "—"}
+                  />
+                  <DetailRow
+                    label="Consent"
+                    value={viewing.goalCard.consent ? `Yes — signed "${viewing.goalCard.signature || ""}" ${viewing.goalCard.signedOn || ""}` : "No"}
+                  />
+                </>
+              ) : (
+                <p className="text-sm text-gray-500 py-2">Not filled yet.</p>
+              )}
             </div>
           </div>
         </div>

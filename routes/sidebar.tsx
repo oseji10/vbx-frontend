@@ -99,6 +99,11 @@ const routes: IRoute[] = [
     icon: PenIcon,
     name: "Registrations",
   },
+  {
+    path: "/icw/checkin",
+    icon: BadgeCheck,
+    name: "Check-in Scanner",
+  },
   //   {
   //   path: "/icw/accreditation",
   //   icon: BadgeCheck,
