@@ -283,7 +283,7 @@ export default function VbxRegisterPage() {
             <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-5">
               <Detail icon={CalendarDays} label="Date" value={VBX_EVENT.dateShort} />
               <Detail icon={Clock} label="Time" value={VBX_EVENT.time} />
-              <Detail icon={MapPin} label="Location" value={VBX_EVENT.city} />
+              <Detail icon={MapPin} label="Location" value={VBX_EVENT.venue} />
               <Detail
                 icon={Users}
                 label="Seats left"
@@ -322,7 +322,7 @@ export default function VbxRegisterPage() {
                 </div>
 
                 <p className="mt-6 text-sm text-gray-500">
-                  {VBX_EVENT.dateLong} · {VBX_EVENT.time} · {VBX_EVENT.city}
+                  {VBX_EVENT.dateLong} · {VBX_EVENT.time} · {VBX_EVENT.venue}
                 </p>
 
                 <button

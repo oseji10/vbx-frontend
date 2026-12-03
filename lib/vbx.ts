@@ -12,11 +12,14 @@ export const VBX_EVENT = {
   headline: "Your 2027 deserves more than a New Year’s resolution.",
   dateShort: "Sat 5 Dec 2026",
   dateLong: "Saturday, 5th December 2026",
-  time: "10:00 a.m. – 2:00 p.m.",
+  time: "9:00 a.m. – 1:00 p.m.",
   city: "Abuja",
+  venue: "Pioneers Park, Gwarinpa, Abuja",
   seats: 30,
   closesLabel: "Thu 3 Dec",
   enquiries: "0806 048 5575",
+  enquiriesName: "Adeleke Testimony",
+  enquiriesEmail: "visionboardxperience@gmail.com",
   organiser: "Elohim’s Arrow Ministries",
   hashtag: "#VBX2027",
 };
@@ -37,6 +40,7 @@ export const VBX_ENDPOINTS = {
   attendeeAccess: "/events/vbx-2027/attendee/access",
   attendeeMe: "/events/vbx-2027/attendee/me",
   attendeeGoalCard: "/events/vbx-2027/attendee/goal-card",
+  walkIns: "/events/vbx-2027/walk-ins",
 };
 
 export const GENDERS = ["Female", "Male"];
@@ -153,15 +157,16 @@ export type VbxRegistration = {
   id: number;
   referenceNumber: string;
   fullName: string;
-  email: string;
+  email: string | null; // walk-ins may not give one
   phoneNumber: string;
-  gender: string;
-  ageRange: string;
-  occupation: string;
-  primaryInterest: string;
-  hearAbout: string;
+  gender: string | null;
+  ageRange: string | null;
+  occupation: string | null;
+  primaryInterest: string | null;
+  hearAbout: string | null;
   expectations: string | null;
-  photoConsent: string;
+  photoConsent: string | null;
+  source: "online" | "walk_in";
   confirmationSentAt: string | null;
   checkedInAt: string | null;
   createdAt: string;
@@ -186,3 +191,114 @@ export function apiErrorMessage(err: any, fallback: string): string {
   }
   return err?.response?.data?.message || fallback;
 }
+
+// ─── Today's Programme (from VBX_2027_Agenda.pdf) ───────────────────────────
+// Times are 24h "HH:MM" in Lagos time; `label` is what's shown.
+
+export type AgendaItem = {
+  start: string;
+  end: string;
+  label: string;
+  title: string;
+  speaker?: string;
+  speakerRole?: string;
+  description: string;
+  qa?: { start: string; end: string; label: string };
+  note?: string;
+  kind: "session" | "talk" | "activity";
+};
+
+export const AGENDA_DATE = "2026-12-05"; // used to highlight what's on now
+
+export const AGENDA_NOTE =
+  "Each speaker session is 30 minutes, followed by 10 minutes of questions. The programme runs straight through, and water and light refreshments will be at your seat.";
+
+export const AGENDA: AgendaItem[] = [
+  {
+    start: "09:00",
+    end: "09:10",
+    label: "9:00 – 9:10 a.m.",
+    title: "Welcome to VBX 2027 and Pre-Survey",
+    description: "Why we are here, how today works, a short starting-point survey and a quick room warm-up.",
+    kind: "session",
+  },
+  {
+    start: "09:10",
+    end: "09:40",
+    label: "9:10 – 9:40 a.m.",
+    title: "Reflection to Readiness",
+    speaker: "Habiba Sharon Yakubu",
+    description:
+      "Cultivating the right mindset for the year ahead. Reflect on 2026, release what held you back, and build the mindset your 2027 goals need.",
+    qa: { start: "09:40", end: "09:50", label: "9:40 – 9:50 a.m." },
+    kind: "talk",
+  },
+  {
+    start: "09:50",
+    end: "10:20",
+    label: "9:50 – 10:20 a.m.",
+    title: "Clarity by Design",
+    speaker: "Marvellous Adeyanju",
+    speakerRole: "CEO, Careville Foundation",
+    description:
+      "A practical framework for setting and achieving your 2027 goals. Leave with your top 3 goals and the first step for each.",
+    qa: { start: "10:20", end: "10:30", label: "10:20 – 10:30 a.m." },
+    kind: "talk",
+  },
+  {
+    start: "10:30",
+    end: "11:00",
+    label: "10:30 – 11:00 a.m.",
+    title: "Building Wealth Intentionally",
+    speaker: "Babatunde Olawoye",
+    description:
+      "Mindset, enterprise, assets and legacy. Go beyond saving to build lasting wealth through enterprise, real estate, investing, protection and planning for the next generation.",
+    qa: { start: "11:00", end: "11:10", label: "11:00 – 11:10 a.m." },
+    kind: "talk",
+  },
+  {
+    start: "11:10",
+    end: "11:40",
+    label: "11:10 – 11:40 a.m.",
+    title: "Your Brand, Your Time, Your Voice",
+    speaker: "Taiwo Aromolaran",
+    description:
+      "Strategic personal branding and productivity for visibility and opportunity. Shape how you are seen, protect your time, and use your voice to open doors.",
+    qa: { start: "11:40", end: "11:50", label: "11:40 – 11:50 a.m." },
+    kind: "talk",
+  },
+  {
+    start: "11:50",
+    end: "12:10",
+    label: "11:50 a.m. – 12:10 p.m.",
+    title: "The Connection Exchange",
+    description:
+      "A guided two-track networking experience: first connect around similar goals, then meet someone whose skills, experience or opportunities may complement yours.",
+    note: "Six Growth Lanes · two conversations",
+    kind: "activity",
+  },
+  {
+    start: "12:10",
+    end: "12:40",
+    label: "12:10 – 12:40 p.m.",
+    title: "Create It: Build Your Vision Board",
+    description: "Bring it all together: your mindset, goals, wealth plan and brand on one board.",
+    kind: "activity",
+  },
+  {
+    start: "12:40",
+    end: "12:50",
+    label: "12:40 – 12:50 p.m.",
+    title: "Walk With Us: Your 2027 Accountability Plan",
+    description: "Accountability groups, check-in dates and your commitment.",
+    kind: "activity",
+  },
+  {
+    start: "12:50",
+    end: "13:00",
+    label: "12:50 – 1:00 p.m.",
+    title: "Your VBX Story, Post-Survey and Close",
+    description: "One or two quick participant reflections, post-survey, group photos and closing remarks.",
+    kind: "session",
+  },
+];

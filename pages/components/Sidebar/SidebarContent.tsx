@@ -88,21 +88,28 @@ export default function SidebarContent({ linkClicked }: SidebarContentProps) {
     <div className="py-4 text-black dark:text-gray-400 flex flex-col h-full justify-between">
       <div>
         <Link
-          href="/icw/dashboard"
-          className="text-left ml-6 text-lg font-bold text-gray-800 dark:text-gray-200"
+          href="/vbx2027/dashboard"
+          className="flex items-center gap-3 mx-6 mt-2 text-gray-800 dark:text-gray-200"
           onClick={(e) => {
             const listEl = e.currentTarget.closest("ul") as HTMLElement | null;
             handleLinkClick(listEl);
           }}
         >
+          {/* Replaceable: overwrite public/assets/img/vbx-logo.png */}
           <Image
             src="/assets/img/vbx-logo.png"
-            alt="VBX 2027"
-            width={56}
-            height={56}
-            className="object-contain"
+            alt=""
+            width={44}
+            height={44}
+            className="object-contain rounded-md shrink-0"
             priority
           />
+          <span className="leading-tight">
+            <span className="block text-lg font-black tracking-tight text-[#0A4DA2] dark:text-white">VBX 2027</span>
+            <span className="block text-[10px] font-semibold tracking-[0.2em] uppercase text-gray-500 dark:text-gray-400">
+              Admin
+            </span>
+          </span>
         </Link>
 
         <ul id="sidebar" className="mt-6 flex-1 text-left">

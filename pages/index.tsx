@@ -32,7 +32,7 @@ export default function LoginPage() {
       });
 
       setToken(data.access_token);
-      router.push("/icw/dashboard");
+      router.push("/vbx2027/dashboard");
     } catch (err: any) {
       setError(err?.response?.data?.message || "Unable to sign in");
     } finally {

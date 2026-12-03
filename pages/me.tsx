@@ -3,7 +3,7 @@
 import React, { FormEvent, useCallback, useEffect, useState } from "react";
 import Head from "next/head";
 import { useRouter } from "next/router";
-import { CalendarDays, Clock, MapPin, Ticket, Users, Target, LogOut, Loader2, CheckCircle2, ArrowRight } from "lucide-react";
+import { CalendarDays, Clock, MapPin, Ticket, Users, Target, LogOut, Loader2, CheckCircle2, ArrowRight, ListChecks } from "lucide-react";
 import toast from "react-hot-toast";
 
 import api from "../lib/api";
@@ -16,16 +16,18 @@ import {
   apiErrorMessage,
 } from "../lib/vbx";
 import ConnectionCards from "../components/vbx/ConnectionCards";
+import Agenda from "../components/vbx/Agenda";
 import GoalCardForm, { GoalCardPayload } from "../components/vbx/GoalCardForm";
 
 // Replaceable: overwrite public/assets/img/vbx-logo.png to change the logo.
 const LOGO_SRC = "/assets/img/vbx-logo.png";
 const TOKEN_KEY = "vbx_attendee_token";
 
-type Tab = "ticket" | "connect" | "goals";
+type Tab = "ticket" | "agenda" | "connect" | "goals";
 
 const TABS: { key: Tab; label: string; icon: React.ElementType }[] = [
   { key: "ticket", label: "My ticket", icon: Ticket },
+  { key: "agenda", label: "Programme", icon: ListChecks },
   { key: "connect", label: "Connection", icon: Users },
   { key: "goals", label: "Goal card", icon: Target },
 ];
@@ -88,7 +90,7 @@ export default function MyVbxPage() {
     if (!router.isReady) return;
     const fromLink = typeof router.query.t === "string" ? router.query.t : null;
     const fromTab = router.query.tab;
-    if (fromTab === "connect" || fromTab === "goals" || fromTab === "ticket") setTab(fromTab);
+    if (fromTab === "connect" || fromTab === "goals" || fromTab === "ticket" || fromTab === "agenda") setTab(fromTab);
 
     const t = fromLink || readToken();
     if (fromLink) {
@@ -179,7 +181,7 @@ export default function MyVbxPage() {
               <div className="mt-6">
                 <h1 className="text-2xl sm:text-3xl font-bold">Hi {firstName} 👋</h1>
                 <p className="text-sm text-white/80 mt-1">
-                  {VBX_EVENT.dateLong} · {VBX_EVENT.time} · {VBX_EVENT.city}
+                  {VBX_EVENT.dateLong} · {VBX_EVENT.time} · {VBX_EVENT.venue}
                 </p>
               </div>
             )}
@@ -268,10 +270,12 @@ export default function MyVbxPage() {
                 <div className="mt-6 space-y-2 text-sm text-gray-700 text-left">
                   <p className="flex items-center gap-2"><CalendarDays className="w-4 h-4 text-[#0A4DA2]" /> {VBX_EVENT.dateLong}</p>
                   <p className="flex items-center gap-2"><Clock className="w-4 h-4 text-[#0A4DA2]" /> {VBX_EVENT.time}</p>
-                  <p className="flex items-center gap-2"><MapPin className="w-4 h-4 text-[#0A4DA2]" /> {VBX_EVENT.city}</p>
+                  <p className="flex items-center gap-2"><MapPin className="w-4 h-4 text-[#0A4DA2]" /> {VBX_EVENT.venue}</p>
                 </div>
               </div>
             </div>
+          ) : tab === "agenda" ? (
+            <Agenda onOpenConnection={() => setTab("connect")} />
           ) : tab === "connect" ? (
             <ConnectionCards />
           ) : (

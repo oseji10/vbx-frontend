@@ -48,7 +48,7 @@ export function routeIsActive(pathname: string, route: IRoute): boolean {
 
 const routes: IRoute[] = [
   {
-    path: "/icw/dashboard",
+    path: "/vbx2027/dashboard",
     icon: LayoutDashboard,
     name: "Dashboard",
     exact: true,
@@ -95,12 +95,12 @@ const routes: IRoute[] = [
   //   name: "Color Groups",
   // },
   {
-    path: "/icw/registration",
+    path: "/vbx2027/registration",
     icon: PenIcon,
     name: "Registrations",
   },
   {
-    path: "/icw/checkin",
+    path: "/vbx2027/checkin",
     icon: BadgeCheck,
     name: "Check-in Scanner",
   },
