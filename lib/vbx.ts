@@ -41,6 +41,7 @@ export const VBX_ENDPOINTS = {
   attendeeMe: "/events/vbx-2027/attendee/me",
   attendeeGoalCard: "/events/vbx-2027/attendee/goal-card",
   walkIns: "/events/vbx-2027/walk-ins",
+  goalCards: "/events/vbx-2027/goal-cards",
 };
 
 export const GENDERS = ["Female", "Male"];
@@ -302,3 +303,34 @@ export const AGENDA: AgendaItem[] = [
     kind: "session",
   },
 ];
+
+// ─── Admin: goal cards ──────────────────────────────────────────────────────
+
+type GoalCardOwner = {
+  registrationId: number;
+  referenceNumber: string;
+  fullName: string;
+  email: string | null;
+  phoneNumber: string;
+  checkedIn: boolean;
+  source: "online" | "walk_in";
+};
+
+export type AdminGoalCard = GoalCardOwner &
+  GoalCard & {
+    id: number;
+    goalsCount: number;
+    createdAt: string | null;
+  };
+
+export type GoalCardsResponse = {
+  stats: {
+    registrations: number;
+    submitted: number;
+    withConsent: number;
+    pending: number;
+    quarters: Record<QuarterKey, { updated: number; goalsOnTrack: number }>;
+  };
+  goalCards: AdminGoalCard[];
+  pending: GoalCardOwner[];
+};

@@ -19,6 +19,7 @@ import {
   Badge,
   FileBadge,
   AwardIcon,
+  Target,
   
 } from "lucide-react";
 import { ComponentType } from "react";
@@ -98,6 +99,11 @@ const routes: IRoute[] = [
     path: "/vbx2027/registration",
     icon: PenIcon,
     name: "Registrations",
+  },
+  {
+    path: "/vbx2027/goal-cards",
+    icon: Target,
+    name: "Goal Cards",
   },
   {
     path: "/vbx2027/checkin",
